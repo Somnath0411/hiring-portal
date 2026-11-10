@@ -4,12 +4,6 @@ import { useAuth } from '../../context/AuthContext'
 import { homePathFor } from '../../utils/paths'
 import './Login.css'
 
-// Accounts that exist in the mock data (src/data/mockDb.js). Remove this list once real users exist.
-const DEMO_ACCOUNTS = [
-  { label: 'Admin', email: 'admin@shortlist.dev', password: 'admin123' },
-  { label: 'Employee', email: 'ravi@shortlist.dev', password: 'employee123' },
-]
-
 export default function Login() {
   const { user, login } = useAuth()
   const location = useLocation()
@@ -35,12 +29,6 @@ export default function Login() {
       setError(err.message)
       setLoading(false)
     }
-  }
-
-  const fillDemo = (account) => {
-    setEmail(account.email)
-    setPassword(account.password)
-    setError('')
   }
 
   return (
@@ -89,22 +77,6 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="login__demo">
-          <h2 className="login__demo-title">Demo accounts</h2>
-          <ul className="stack" style={{ '--gap': 'var(--space-2)' }}>
-            {DEMO_ACCOUNTS.map((account) => (
-              <li key={account.email} className="login__demo-row">
-                <span>
-                  <strong>{account.label}</strong>
-                  <span className="muted text-sm"> {account.email}</span>
-                </span>
-                <button type="button" className="btn btn-secondary btn-sm" onClick={() => fillDemo(account)}>
-                  Fill in
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </main>
   )
