@@ -11,10 +11,10 @@ from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, joinedload
 
 from app.config import settings
-from app.database import Base, engine, get_db
+from app.database import Base, SessionLocal, engine, get_db
 from app.models import Application, Question, Role, User
 from app.schemas import ApplicationCreate, ApplicationStatusUpdate, LoginRequest, RoleCreate
-from app.security import create_access_token, decode_access_token, verify_password
+from app.security import create_access_token, decode_access_token, hash_password, verify_password
 
 
 @asynccontextmanager
@@ -24,6 +24,21 @@ async def lifespan(_: FastAPI):
     if len(settings.jwt_secret) < 32:
         raise RuntimeError("Set JWT_SECRET to a random value of at least 32 characters.")
     Base.metadata.create_all(bind=engine)
+    with SessionLocal() as db:
+        default_users = (
+            ("Admin", "admin@hiringportal.com", "Admin@123", "admin"),
+            ("Candidate", "candidate@hiringportal.com", "Candidate@123", "employee"),
+        )
+        for name, email, password, role in default_users:
+            existing = db.scalar(select(User.id).where(func.lower(User.email) == email))
+            if existing is None:
+                db.add(User(
+                    name=name,
+                    email=email,
+                    password_hash=hash_password(password),
+                    role=role,
+                ))
+        db.commit()
     yield
 
 

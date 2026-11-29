@@ -6,6 +6,7 @@
 export const AI_PROVIDERS = [
   { id: 'anthropic', label: 'Anthropic (Claude)', model: 'claude-sonnet-5-5' },
   { id: 'openai', label: 'OpenAI', model: 'gpt-4o-mini' },
+  { id: 'google', label: 'Google Gemini', model: 'gemini-3.8-flash' },
 ]
 
 function buildPrompt({ topic, count, difficulty }) {
@@ -77,6 +78,26 @@ async function callOpenAI(apiKey, model, prompt) {
   return text
 }
 
+async function callGoogle(apiKey, model, prompt) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json' },
+    }),
+  })
+  const data = await readJson(res)
+  const text = data.candidates?.[0]?.content?.parts
+    ?.map((part) => part.text ?? '')
+    .join('')
+  if (!text) throw new Error('The AI service returned an empty reply. Try again.')
+  return text
+}
+
 const isValidQuestion = (q) =>
   q &&
   typeof q.text === 'string' &&
@@ -118,7 +139,11 @@ export async function generateQuestions({ provider, apiKey, topic, count, diffic
 
   const meta = AI_PROVIDERS.find((p) => p.id === provider) ?? AI_PROVIDERS[0]
   const prompt = buildPrompt({ topic: topic.trim(), count, difficulty })
-  const call = meta.id === 'openai' ? callOpenAI : callAnthropic
+  const call = {
+    anthropic: callAnthropic,
+    openai: callOpenAI,
+    google: callGoogle,
+  }[meta.id]
 
   let raw
   try {

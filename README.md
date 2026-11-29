@@ -76,5 +76,9 @@ text for scoring.
 - Employee: view open roles, take role-specific tests, submit profile details,
   and see application scores.
 - Resume and quiz scoring are performed by the backend.
-- AI question generation remains a client-side feature; provider API keys should
-  not be used in a production browser build.
+- AI question generation supports Anthropic, OpenAI, and Google Gemini. Keys are
+  entered in the generation panel and used from the browser without being saved.
+  Get a Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+  Since browser-based generation exposes the key to the user's browser, do not
+  use personal or production keys this way; move generation to the backend for
+  production use.

@@ -44,6 +44,16 @@
   overflow-wrap: anywhere;
 }
 
+.login__demo-row + .login__demo-row {
+  margin-top: var(--space-3);
+}
+
+.login__demo-row .btn {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding-inline: var(--space-4);
+}
+
 @media (max-width: 480px) {
   .login {
     padding-block: var(--space-6);

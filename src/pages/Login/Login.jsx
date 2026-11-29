@@ -11,6 +11,11 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const fillCredentials = (demoEmail, demoPassword) => {
+    setEmail(demoEmail)
+    setPassword(demoPassword)
+    setError('')
+  }
 
   // Already signed in, or just signed in: go to the right dashboard.
   if (user) {
@@ -75,6 +80,30 @@ export default function Login() {
               'Log in'
             )}
           </button>
+
+          <div className="login__demo">
+            <p className="login__demo-title">Quick demo login</p>
+            <div className="login__demo-row">
+              <span>Candidate</span>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => fillCredentials('candidate@hiringportal.com', 'Candidate@123')}
+              >
+                Fill candidate
+              </button>
+            </div>
+            <div className="login__demo-row">
+              <span>Admin</span>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => fillCredentials('admin@hiringportal.com', 'Admin@123')}
+              >
+                Fill admin
+              </button>
+            </div>
+          </div>
         </form>
 
       </div>

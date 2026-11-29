@@ -15,6 +15,7 @@ export default function AiGenerator({ defaultTopic, onGenerated }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [added, setAdded] = useState(0)
+  const isGoogle = provider === 'google'
 
   const handleGenerate = async () => {
     setLoading(true)
@@ -50,7 +51,7 @@ export default function AiGenerator({ defaultTopic, onGenerated }) {
         </div>
 
         <div className="field">
-          <label htmlFor="ai-key">API key</label>
+          <label htmlFor="ai-key">{isGoogle ? 'Google API key' : 'API key'}</label>
           <input
             id="ai-key"
             type="password"
@@ -58,9 +59,12 @@ export default function AiGenerator({ defaultTopic, onGenerated }) {
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
             autoComplete="off"
-            placeholder="Paste your key"
+            placeholder={isGoogle ? 'Paste your Google AI Studio key' : 'Paste your key'}
           />
-          <span className="field-hint">Used from this browser only. It is not saved.</span>
+          <span className="field-hint">
+            Used from this browser only. It is not saved.
+            {isGoogle && <> Get a key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>.</>}
+          </span>
         </div>
       </div>
 
