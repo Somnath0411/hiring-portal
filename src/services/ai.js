@@ -4,9 +4,9 @@
 // For production, move this call to your backend so the key never reaches the browser.
 
 export const AI_PROVIDERS = [
-  { id: 'anthropic', label: 'Anthropic (Claude)', model: 'claude-sonnet-5-5' },
+  { id: 'anthropic', label: 'Anthropic (Claude)', model: 'claude-sonnet-4-5' },
   { id: 'openai', label: 'OpenAI', model: 'gpt-4o-mini' },
-  { id: 'google', label: 'Google Gemini', model: 'gemini-3.8-flash' },
+  { id: 'google', label: 'Google Gemini', model: 'gemini-2.5-flash' },
 ]
 
 function buildPrompt({ topic, count, difficulty }) {
@@ -30,7 +30,7 @@ async function readJson(res) {
     // The body was not JSON.
   }
   if (!res.ok) {
-    const message = data?.error?.message
+    const message = data?.error?.message || data?.error
     throw new Error(
       message ? `AI service error: ${message}` : `AI service error (${res.status}). Check your API key.`,
     )
@@ -103,7 +103,7 @@ const isValidQuestion = (q) =>
   typeof q.text === 'string' &&
   q.text.trim() &&
   Array.isArray(q.options) &&
-  q.options.length >= 2 &&
+  q.options.length === 4 &&
   q.options.every((o) => typeof o === 'string' && o.trim()) &&
   Number.isInteger(q.correctIndex) &&
   q.correctIndex >= 0 &&
