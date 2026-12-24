@@ -42,7 +42,12 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Hiring Portal API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(
+    title="Hiring Portal API",
+    version="1.0.0",
+    lifespan=lifespan,
+    root_path="/api",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in settings.cors_origins.split(",") if origin.strip()],
